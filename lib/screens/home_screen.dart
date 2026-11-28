@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:qr_scan/models/scan_model.dart';
 import 'package:qr_scan/providers/db_provider.dart';
 import 'package:qr_scan/providers/ui_provider.dart';
 import 'package:qr_scan/screens/screens.dart';
@@ -37,7 +38,10 @@ class _HomeScreenBody extends StatelessWidget {
     // Canviar per a anar canviant entre pantalles
     final currentIndex = uiProvider.selectedMenuOpt;
 
+    // creacion temp de la bbdd
     DBProvider.db.database;
+    ScanModel nouScan = ScanModel(valor: "https://paucasesnovescifo.cat");
+    DBProvider.db.insertScan(nouScan);
 
     switch (currentIndex) {
       case 0:

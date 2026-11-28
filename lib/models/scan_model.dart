@@ -6,8 +6,8 @@ class ScanModel {
   String valor;
 
   ScanModel({
-    required this.id,
-    required this.tipus,
+    this.id,
+    this.tipus,
     required this.valor,
   }) {
     if (this.valor.contains('http')) {

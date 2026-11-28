@@ -50,4 +50,13 @@ class DBProvider {
     ''');
     return res;
   }
+
+  Future<int> insertScan(ScanModel nouScan) async {
+    final db = await database;
+
+    final res = await db.insert('Scans', nouScan.toMap());
+
+    print(res);
+    return res;
+  }
 }
