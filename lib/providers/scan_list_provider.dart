@@ -41,6 +41,7 @@ class ScanListProvider extends ChangeNotifier {
 
   esborraPerId(int id) async {
     await DBProvider.db.deleteScan(id);
+    scans.removeWhere((scan) => scan.id == id);
     notifyListeners();
   }
 }
