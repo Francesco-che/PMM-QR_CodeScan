@@ -46,7 +46,7 @@ class DBProvider {
     final db = await database;
 
     final res = await db.rawInsert('''
-    INSERT INTO Scans($id, '$tipus', '$valor')
+    INSERT INTO Scans(id, tipus, valor)
       VALUES ($id, $tipus, $valor)
     ''');
     return res;
@@ -87,8 +87,30 @@ class DBProvider {
   }
 
   // TODO : getScanPerTipus(String tipus) => Lista ScanModel
+  Future<List<ScanModel>> getScanPerTipus(String tipus) async {
+    final db = await database;
+    final res = await db.query(
+      'Scans',
+      where: 'tipus = ?',
+      whereArgs: [tipus],
+    );
+
+    return res.isNotEmpty
+        ? res.map((e) => ScanModel.fromMap(e)).toList()
+        : [];
+  }
 
   // TODO : deleteScan(int id) => int
+  Future<int> deleteScan(int id) async {
+    final db = await database;
+    final res = await db.delete(
+      'Scans',
+      where: 'id = ?',
+      whereArgs: [id],
+    );
+
+    return res;
+  }
 
   Future<int> deleteAllScans() async {
     final db = await database;
