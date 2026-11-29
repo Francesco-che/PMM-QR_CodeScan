@@ -17,6 +17,7 @@ class ScanButton extends StatelessWidget {
       ),
       onPressed: () {
         print('Botó polsat!');
+        
         String barCodeScanRes = "39.7259555,2.9110725";
         //String barCodeScanRes = "https://paucasesnovescifp.cat";
 
