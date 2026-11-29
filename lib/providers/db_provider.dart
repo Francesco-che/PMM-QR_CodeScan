@@ -31,7 +31,7 @@ class DBProvider {
       await db.execute('''
         CREATE TABLE Scans(
           id INTEGER PRIMARY KEY,
-          tipo TEXT,
+          tipus TEXT,
           valor TEXT
         )
       ''');
@@ -46,7 +46,7 @@ class DBProvider {
     final db = await database;
 
     final res = await db.rawInsert('''
-    INSERT INTO Scans(id, tipus, valor)
+    INSERT INTO Scans($id, '$tipus', '$valor')
       VALUES ($id, $tipus, $valor)
     ''');
     return res;
