@@ -16,7 +16,7 @@ class ScanButton extends StatelessWidget {
       ),
       onPressed: () {
         print('Botó polsat!');
-        String barCodeScanRes = "geo:483281239";
+        String barCodeScanRes = "https:483281239";
 
         final scanListProvider =
             Provider.of<ScanListProvider>(context, listen: false);

@@ -26,10 +26,10 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         // No es pot emprar colorPrimary des de l'actualització de Flutter
         colorScheme: ColorScheme.light().copyWith(
-          primary: Colors.deepPurple,
+          primary: Colors.indigo,
         ),
         floatingActionButtonTheme: FloatingActionButtonThemeData(
-          backgroundColor: Colors.deepPurple,
+          backgroundColor: Colors.indigo,
         ),
       ),
     );
