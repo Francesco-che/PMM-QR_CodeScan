@@ -26,15 +26,21 @@ class ScanListProvider extends ChangeNotifier {
   }
 
   // TODO:
-  carregaScansPerTipus(String tipus){
-
+  carregaScansPerTipus(String tipus) async {
+    final scans = await DBProvider.db.getScanPerTipus(tipus);
+    this.scans = [...scans];
+    tipusSeleccionat = tipus;
+    notifyListeners();
   }
 
-  esborraTots() async{
-
+  esborraTots() async {
+    await DBProvider.db.deleteAllScans();
+    scans = [];
+    notifyListeners();
   }
 
   esborraPerId(int id) async {
-
+    await DBProvider.db.deleteScan(id);
+    notifyListeners();
   }
 }
