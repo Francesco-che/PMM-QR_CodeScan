@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_barcode_scanner/flutter_barcode_scanner.dart';
 import 'package:provider/provider.dart';
 import 'package:qr_scan/models/scan_model.dart';
 import 'package:qr_scan/providers/db_provider.dart';
@@ -15,17 +16,22 @@ class ScanButton extends StatelessWidget {
       child: Icon(
         Icons.filter_center_focus,
       ),
-      onPressed: () {
+      onPressed: () async {
         print('Botó polsat!');
         
-        String barCodeScanRes = "geo:39.7259555,2.9110671";
-        //String barCodeScanRes = "https://paucasesnovescifp.cat";
+        // String barCodeScanRes = "geo:39.7259555,2.9110671";
+        // String barCodeScanRes = "https://paucasesnovescifp.cat";
+
+        String barcodeScanRes = await FlutterBarcodeScanner.scanBarcode(
+          '#3D8BEF', 'Cancelar', false, ScanMode.QR);
+
+        print(barcodeScanRes);
 
         final scanListProvider =
             Provider.of<ScanListProvider>(context, listen: false);
 
-        ScanModel nouScan = ScanModel(valor: barCodeScanRes);
-        scanListProvider.nouScan(barCodeScanRes);
+        ScanModel nouScan = ScanModel(valor: barcodeScanRes);
+        scanListProvider.nouScan(barcodeScanRes);
         launchURL(context, nouScan);
       },
     );
