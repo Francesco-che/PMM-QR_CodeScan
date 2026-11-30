@@ -21,12 +21,22 @@ class _MapaScreenState extends State<MapaScreen> {
 
       final CameraPosition _puntInicial = CameraPosition(
         target: scan.getLangLng(),
-        zoom: 17,
+        zoom: 20,
+        tilt: 50,
       );
+
+    Set<Marker> markers = Set<Marker>();
+    markers.add(new Marker(
+      markerId: MarkerId('id1'),
+      position: scan.getLangLng()
+      ));
 
     return Scaffold(
       body: GoogleMap(
-        mapType: MapType.hybrid,
+        myLocationButtonEnabled: true,
+        myLocationEnabled: false,
+        mapType: MapType.normal,
+        markers: markers,
         initialCameraPosition: _puntInicial,
         onMapCreated: (GoogleMapController controller) {
           _controller.complete(controller);
